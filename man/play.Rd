@@ -27,7 +27,7 @@ play(x, \dots)
 %  \code{\link{.jcall}}, \code{\link{.jnull}}
 %}
 \examples{
-\donttest{
+\dontrun{
 play(sin(1:10000/20))
 }
 }

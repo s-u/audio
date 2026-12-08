@@ -28,7 +28,7 @@ wait(x, \dots)
 %  \code{\link{.jcall}}, \code{\link{.jnull}}
 %}
 \examples{
-\donttest{
+\dontrun{
 # play a sound and wait until the playback is done
 wait(play(sin(1:10000/20)))
 # wait for 2.5 seconds unconditionally

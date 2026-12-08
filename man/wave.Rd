@@ -33,7 +33,7 @@ save.wave(what, where)
   \code{\link{audioSample}}, \code{\link{play}}, \code{\link{record}}
 }
 %\examples{
-%\donttest{
+%\dontrun{
 %play(sin(1:10000/20))
 %}
 %}
