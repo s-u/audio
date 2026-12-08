@@ -47,6 +47,11 @@
 #define NO 0
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 120000
+/* renamed constant - map old to new where necessary */
+#define kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
+#endif
+
 #ifdef NEED_AUDIO_PREFIX
 #include <CoreAudio/CoreAudio.h>
 #define Component AudioComponent
@@ -222,7 +227,7 @@ static au_instance_t *audiounits_create_recorder(SEXP source, float rate, int ch
 	propsize = sizeof(ap->inDev);
 	aopAddress = (AudioObjectPropertyAddress) { kAudioHardwarePropertyDefaultInputDevice,
 		       kAudioObjectPropertyScopeGlobal,
-		       kAudioObjectPropertyElementMaster };
+		       kAudioObjectPropertyElementMain };
 
 	err = AudioObjectGetPropertyData(kAudioObjectSystemObject, &aopAddress, 0, NULL,
 					 &propsize, &ap->inDev);
